@@ -16,7 +16,7 @@ Write so a tired engineer understands on the first read.
 
 ## Vary the rhythm
 
-- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one.
+- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one, within the word limits of the **writing-style** skill.
 - Have a view in explanation. Keep reference dry.
 - Be specific. Not "schema changes can cause issues" but "a column rename fails the build".
 
@@ -60,10 +60,11 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 - Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
 - Call each thing by one name, everywhere.
-- Skip idioms, colloquialisms, Latin abbreviations, and metaphors.
+- Skip idioms, colloquialisms, Latin abbreviations, and metaphors. An explanation can use one everyday comparison that says where it stops.
 
 ## Voice and repo specifics
 
+- The **writing-style** skill gives the base rules for every text a person reads. This skill adds the document layer on top of it.
 - Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.

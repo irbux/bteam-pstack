@@ -13,3 +13,4 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
 - Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
 - Product direction comes from the human. Execution should not block.
+- An ambiguous requirement is product direction. First try to settle it from the code, the record, and a run. If it stays open, do not guess. Ask, and give analyzed options. In an unattended run, take the option that is easiest to undo, log the assumption, and report it first.

@@ -36,5 +36,5 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 29. Active voice. Name the actor unless it is unknown or doesn't matter.
 30. Cut adverbs or use a stronger verb. Give the number.
 31. Use the plain word: "use", not "utilize" or "leverage".
-32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists. One exception: an explanation for a reader new to the topic can use one comparison with an everyday thing, if it says where the comparison stops.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
