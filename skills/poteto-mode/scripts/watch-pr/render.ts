@@ -70,8 +70,6 @@ function threadLine(thread: T.ReviewThread): string {
     path,
     comment?.line ?? "None",
     authorLogin,
-    `isBugBot=${thread.isBugbot}`,
-    `bugbotReviewPasses=${thread.bugbotReviewPasses}`,
     sanitizedBody,
   ].join(" ");
 }
