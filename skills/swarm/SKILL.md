@@ -30,7 +30,7 @@ Spawn all N workers in one message as general subagents, with `run_in_background
 
 When a worker must start from a non-default pushed branch, tell it to check out that branch first.
 
-**Subagent tool.** Use your subagent tool: `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. Keep the brief and the model. Drop parameters your tool doesn't have. If your harness has no subagent tool, as in Pi without an extension, run the workers yourself, one after another.
+**Subagent tool.** Use your subagent tool. The Harness section of the **poteto-mode** skill names it for each harness. Keep the brief and the model. Drop parameters your tool doesn't have. If your harness has no subagent tool, run the workers yourself, one after another.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 

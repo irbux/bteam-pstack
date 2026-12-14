@@ -18,7 +18,7 @@ Write pstack's model settings, one model per role:
 
 ### 1. Detect available models
 
-Enumerate the models you can pass to a subagent in this session (Claude Code `Agent`, OpenCode `task`, Codex `spawn_agent`), and the efforts each one takes. That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models` or `pi --list-models`). If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. The alias `inherit-parent` is always valid even though it is not a detected model.
+Enumerate the models you can pass to a subagent with your subagent tool in this session, and the efforts each one takes. The Harness section of the **poteto-mode** skill names it for each harness. That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models` or `pi --list-models`). If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. The alias `inherit-parent` is always valid even though it is not a detected model.
 
 Name each model the way its provider names it. For an Anthropic model, use the Claude Code alias: `opus`, `sonnet`, `haiku`, or `fable`. For any other model, copy the model id exactly as the session or the provider lists it. Never change an OpenAI id that Codex lists. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last word: `low`, `medium`, `high`, or `xhigh`.
 
@@ -42,7 +42,7 @@ Every other value is the user's choice and stays, including every `inherit-paren
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer your structured-question tool (`AskUserQuestion` in Claude Code, `question` in OpenCode) over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Prefer your structured-question tool over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
