@@ -5,6 +5,8 @@ paths: ["**/*.ts", "**/*.tsx"]
 disable-model-invocation: true
 ---
 
+Read the **maxims** skill (`../maxims/SKILL.md`) before you start, unless you read it in this session. Its rules apply to this work and to each subagent that this skill starts. If the file does not exist, say so and continue.
+
 # TypeScript best practices
 
 Apply the **type-system-discipline** principle skill first.
@@ -27,5 +29,7 @@ Apply the **type-system-discipline** principle skill first.
 | Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
 | Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
 | Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
+| Errors never pass silently | Throw or return an error the caller can branch on. No empty `catch`, and no `catch` that only logs and goes on. Rethrow with `{ cause }`. |
+| Suppressions | `@ts-expect-error` with a reason, never `@ts-ignore` or `@ts-nocheck`. `eslint-disable-next-line` with the rule name, never a file-wide `/* eslint-disable */`. Turn on `--report-unused-disable-directives` so a stale one fails. |
 
 Examples: `references/patterns.md`.

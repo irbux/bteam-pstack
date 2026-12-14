@@ -4,6 +4,8 @@ description: "Apply when you catch yourself writing the same instruction a secon
 disable-model-invocation: true
 ---
 
+Read the **maxims** skill (`../maxims/SKILL.md`) before you start, unless you read it in this session. Its rules apply to this work and to each subagent that this skill starts. If the file does not exist, say so and continue.
+
 # Encode Lessons in Structure
 
 If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.

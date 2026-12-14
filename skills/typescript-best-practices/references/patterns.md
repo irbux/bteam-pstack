@@ -326,3 +326,37 @@ openFile({
 ```
 
 Skip on hot paths: per-frame render, tokenizers, parsers, anything in a tight loop where the allocation cost matters.
+
+## Errors never pass silently
+
+```ts
+// Don't. The failure disappears and the caller gets a value that looks fine.
+function readPortOrDefault(raw: string): number {
+  try {
+    return parsePort(raw);
+  } catch {
+    return 8080;
+  }
+}
+
+// Do. Add what the caller needs and keep the original as the cause.
+function readPort(raw: string): number {
+  try {
+    return parsePort(raw);
+  } catch (error) {
+    throw new Error(`Invalid PORT value: ${raw}`, { cause: error });
+  }
+}
+```
+
+## Suppressions
+
+```ts
+// Don't. Silences every error on the line, forever.
+// @ts-ignore
+const total: number = legacyTotal();
+
+// Do. Gives the reason, and fails the build once the upstream type is fixed.
+// @ts-expect-error legacy-sdk types total() as string, but it returns a number.
+const count: number = legacyTotal();
+```

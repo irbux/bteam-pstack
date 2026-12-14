@@ -50,9 +50,9 @@ When a bug has a cheap local test path, the whole prompt can be two words:
 
 In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smallest test that fails for the intended reason, then the fix, then reruns the test. If a test would need broad harness setup or brittle mocks, the skill says so and uses the closest executable check instead. Don't force a test where a real command is stronger evidence.
 
-## Load the TypeScript rules by name
+## Load the language rules by name
 
-[`typescript-best-practices`](../../skills/typescript-best-practices/SKILL.md) turns the type-system principles into concrete rules: discriminated unions, `unknown` at boundaries, exhaustive variants, schema-derived types. It doesn't load on its own, so type `/typescript-best-practices` when a task touches `.ts` or `.tsx` files.
+Three skills turn the type-system principles into concrete rules, one language each: [`typescript-best-practices`](../../skills/typescript-best-practices/SKILL.md), [`rust-best-practices`](../../skills/rust-best-practices/SKILL.md), and [`python-best-practices`](../../skills/python-best-practices/SKILL.md). Each covers the same topics in its own syntax: tagged variants, distinct types for primitives, parsing at boundaries, exhaustive matches, errors, and suppressions. None loads on its own, so type its name when a task touches that language, such as `/rust-best-practices` for `.rs` files.
 
 ## Clean before you commit
 
