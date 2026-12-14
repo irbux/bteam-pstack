@@ -1,3 +1,57 @@
+<!-- fork:start — this top section is specific to the fork irbux/bteam-pstack. Everything after fork:end is the README of backnotprop/pstack, without the rows of the 2 skills that the fork deleted. To sync with upstream, follow MIRROR.md. -->
+# bteam-pstack
+
+A fork of [`backnotprop/pstack`](https://github.com/backnotprop/pstack), which mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) by Poteto.
+
+The fork has 2 goals. The skills must not be specific to TypeScript. All work must follow one short set of core rules, the Maxims.
+
+## Install the fork
+
+```bash
+npx skills add irbux/bteam-pstack
+```
+
+Where the text below this block says `backnotprop/pstack`, use `irbux/bteam-pstack`.
+
+The mappings for Claude Code, Codex, and Antigravity come from upstream. Mappings for Kimi Code, Qwen Code, Qoder, and ZCode are planned and not written yet.
+
+## What this fork changes
+
+Added skills:
+
+| Skill | What it does | Also install |
+| --- | --- | --- |
+| `maxims` | Core rules for all work. Each skill tells the agent to read it first. | `writing-style` |
+| `writing-style` | Plain technical English for every text that a person reads. | `maxims` |
+| `rust-best-practices` | Rust rules with compiled examples. | `maxims` |
+| `python-best-practices` | Python rules with type-checked examples. | `maxims` |
+
+Install `maxims` with each skill that you install. Without it, a skill says that the file is missing and continues, and the Maxims do not apply.
+
+Removed skills: `make-bot-ui`, `ketchup-video`.
+
+Changed upstream files. At a merge conflict in one of these files, take the new upstream meaning and apply the fork change again.
+
+| File | Fork change |
+| --- | --- |
+| Each `skills/*/SKILL.md` | 1 new line between the frontmatter and the title: read `maxims` first. The Maxims then apply to the job of the skill and to its subagents. |
+| `agents/comment-sicko.md`, and its copy in `skills/no-comments/references/` | Names the suppressions and formatter directives of Python and Rust too. Keeps text that the toolchain reads, and an invariant that code can't show. Kills links to our own tickets. |
+| `skills/no-comments/SKILL.md` | The audit step covers all languages. New file `references/suppressions.md`. |
+| `skills/poteto-mode/SKILL.md` | 3 new trigger lines: a Maxim wins over a principle, ask about an ambiguous requirement, use `writing-style`. New wording of the Build the Lever line. |
+| `skills/poteto-mode/worker.md` | 2 new lines: read `maxims`, and send an ambiguous task back with both readings. |
+| `skills/principle-never-block-on-the-human/SKILL.md` | 1 new line: an ambiguous requirement is product direction, so ask. |
+| `skills/principle-build-the-lever/SKILL.md` | The bar is repeated work or a check that a reviewer must rerun, not all work that is not trivial. No tools for the tool. |
+| `skills/figure-it-out/SKILL.md` | Rigor in proportion to the change. Use the checks that the product has before you build a harness. |
+| `skills/unslop/SKILL.md`, `skills/teach/SKILL.md`, `skills/technical-writing/SKILL.md` | Permit one everyday comparison in an explanation. `technical-writing` points to `writing-style`. |
+| `skills/principle-type-system-discipline/SKILL.md` | Points to the 3 language skills. |
+| `skills/typescript-best-practices/` | 2 new rules with examples: errors and suppressions. |
+| `skills/blast-radius/SKILL.md` | Step 3 names timing risks of all languages, not only of web frameworks. |
+| `skills/poteto-help/SKILL.md` | Rows for the 4 new skills, no rows for the 2 removed skills, and the install command of the fork. |
+| `docs/guide/05-build-and-clean.md`, `09-make-it-yours.md`, `10-recipes-and-pitfalls.md` | The language section names 3 skills. The text about the 2 removed skills is gone. |
+| `README.md` | This block. 3 rows of the removed skills are gone from the tables below. |
+| `MIRROR.md`, `SYNC-LOG.md`, `.gitattributes` | The sync method and the log of the fork. |
+<!-- fork:end -->
+
 <!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
 <h1 align="center">pstack — standalone mirror</h1>
 
