@@ -38,7 +38,7 @@ Install pstack as a plugin or as standalone skills:
 
 | pstack term | Antigravity |
 | --- | --- |
-| `auto` or `inherit-parent` | `Model: "inherit"`, or omit `Model`. |
+| `inherit-parent` | `Model: "inherit"`, or omit `Model`. |
 | Frontier code, judgment, and prose (`opus`, `fable`, `gemini-4-neon`) | `Model: "inherit"` when the parent runs a frontier model, or `Model: "pro"`. |
 | Fast or lightweight sweeps, such as transcript slicing | `Model: "flash"` or `Model: "flash_lite"`. |
 | The pstack settings file | `~/.agents/pstack-models.md`. Read it at task start if it exists. Map each listed model to an Antigravity tier with the rows above. |
@@ -49,7 +49,7 @@ For review panels (`arena` and `interrogate`), `invoke_subagent` picks tiers rat
 
 `invoke_subagent` selects a tier (`inherit`, `flash_lite`, `flash`, or `pro`), not an `agy models` slug. Follow `setup-pstack` with these changes:
 
-- Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent` and `auto`. Never write a provider model name or an `agy models` slug into the settings file.
+- Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent`. Never write a provider model name or an `agy models` slug into the settings file.
 - Defaults. Leave roles as `inherit-parent` so subagents inherit the session model, or map roles to tiers when the user wants tier overrides. Never claim that `~/.agents/pstack-models.md` pins specific vendors on `invoke_subagent`.
 - Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 4` line, the `# budget` line, and one line per role from step 5. Overwrite the whole file.
 

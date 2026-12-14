@@ -29,7 +29,7 @@ pstack skills use general terms for tools and subagent fields. In Claude Code, r
 | --- | --- |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. |
 | A role value with a model from another provider, such as `gemini-4-neon xhigh` | Omit `model` so the agent runs on the session model, and say so. |
-| `auto` or `inherit-parent` | Omit `model`. |
+| `inherit-parent` | Omit `model`. |
 | The pstack settings file | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default value. |
 
 ## setup-pstack
