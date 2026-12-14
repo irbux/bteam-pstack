@@ -1,4 +1,4 @@
-<!-- fork:start — this top section is specific to the fork irbux/bteam-pstack. Everything after fork:end is the README of backnotprop/pstack, without the rows of the 2 skills that the fork deleted. To sync with upstream, follow MIRROR.md. -->
+<!-- fork:start — this top section is specific to the fork irbux/bteam-pstack. Everything after fork:end is the README of backnotprop/pstack, without the rows of the 2 skills that the fork deleted and without its Cursor text. To sync with upstream, follow MIRROR.md. -->
 # bteam-pstack
 
 A fork of [`backnotprop/pstack`](https://github.com/backnotprop/pstack), which mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) by Poteto.
@@ -30,6 +30,13 @@ Install `maxims` with each skill that you install. Without it, a skill says that
 
 Removed skills: `make-bot-ui`, `ketchup-video`.
 
+Removed Cursor parts. The operator does not use Cursor, so no skill gives an instruction that only Cursor can follow:
+
+- `automations/`, the automation pack for Cursor Automations, and `.cursor-plugin/`, the Cursor plugin manifest.
+- Install text that installs from `cursor/plugins`. It installs upstream, not this fork.
+- Cursor-only features: cloud agents, Custom Modes, Projects, the built-in PR tool, `/visualize`, and the Plan Mode note.
+- Cursor paths: `.cursor/skills/`, `.cursor/rules/`, `.mdc` settings files, and the Cursor transcript folder.
+
 Changed upstream files. At a merge conflict in one of these files, take the new upstream meaning and apply the fork change again.
 
 | File | Fork change |
@@ -48,7 +55,11 @@ Changed upstream files. At a merge conflict in one of these files, take the new 
 | `skills/blast-radius/SKILL.md` | Step 3 names timing risks of all languages, not only of web frameworks. |
 | `skills/poteto-help/SKILL.md` | Rows for the 4 new skills, no rows for the 2 removed skills, and the install command of the fork. |
 | `docs/guide/05-build-and-clean.md`, `09-make-it-yours.md`, `10-recipes-and-pitfalls.md` | The language section names 3 skills. The text about the 2 removed skills is gone. |
-| `README.md` | This block. 3 rows of the removed skills are gone from the tables below. |
+| Each file that named a Cursor tool or subagent field | General terms: your subagent tool, a general subagent, a read-only subagent, your question tool, and a local agent in its own worktree. The Harness section of `poteto-mode` and `docs/harness/` map each term to the tool of the harness. |
+| Each file that named a Cursor tool for slop cleanup, app control, or skill authoring | The fallback is now the rule: reread the diff and cut AI slop, drive the app with Playwright, a CDP browser, tmux, or a PTY, and use `skill-creator`. |
+| `skills/poteto-mode/references/review-bot-triage.md` | New name of the triage file for the Cursor review bot. The file now names a general review bot. |
+| Each file that names a default model, and `skills/setup-pstack/SKILL.md` | A role value is `<model> <effort>`. The model is named as its provider names it: the Claude Code alias for Anthropic, the id that Codex lists for OpenAI, and the Google id for Google. No name has `-fast`. `setup-pstack` writes `# defaults: 4` and converts old one-word names with a table. |
+| `README.md` | This block. 3 rows of the removed skills are gone from the tables below. The Cursor text is gone from the text below. |
 | `MIRROR.md`, `SYNC-LOG.md`, `.gitattributes` | The sync method and the log of the fork. |
 <!-- fork:end -->
 
