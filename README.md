@@ -59,6 +59,9 @@ Changed upstream files. At a merge conflict in one of these files, take the new 
 | Each file that named a Cursor tool for slop cleanup, app control, or skill authoring | The fallback is now the rule: reread the diff and cut AI slop, drive the app with Playwright, a CDP browser, tmux, or a PTY, and use `skill-creator`. |
 | `skills/poteto-mode/references/review-bot-triage.md` | New name of the triage file for the Cursor review bot. The file now names a general review bot. |
 | Each file that names a default model, and `skills/setup-pstack/SKILL.md` | A role value is `<model> <effort>`. The model is named as its provider names it: the Claude Code alias for Anthropic, the id that Codex lists for OpenAI, and the Google id for Google. No name has `-fast`. `setup-pstack` writes `# defaults: 4` and converts old one-word names with a table. |
+| `skills/poteto-mode/scripts/watch-pr/` | The detection of the Cursor review bot is gone, with its 2 fields in each review thread. The watcher no longer counts the review passes of a bot. |
+| Each file that named the `auto` alias | `inherit-parent` is the only alias. `setup-pstack` converts an old `auto` value to `inherit-parent`. |
+| `skills/poteto-mode/scripts/package.json`, `bun.lock`, `skills/statechart/scripts/package.json` | The private packages are `pstack-poteto-mode-tools` and `pstack-statechart`. The old names had a Cursor scope. |
 | `README.md` | This block. 3 rows of the removed skills are gone from the tables below. The Cursor text is gone from the text below. |
 | `MIRROR.md`, `SYNC-LOG.md`, `.gitattributes` | The sync method and the log of the fork. |
 <!-- fork:end -->
