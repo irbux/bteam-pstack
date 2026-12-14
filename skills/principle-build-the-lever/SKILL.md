@@ -4,6 +4,8 @@ description: "Apply to work that repeats, or to a check a reviewer must rerun: e
 disable-model-invocation: true
 ---
 
+Read the **maxims** skill (`../maxims/SKILL.md`) before you start, unless you read it in this session. Its rules apply to this work and to each subagent that this skill starts. If the file does not exist, say so and continue.
+
 # Build the Lever
 
 When the work repeats, or a reviewer must rerun the check, build the tool that does it (a codemod, script, generator, or rerunnable check) instead of doing it by hand. Skip the tool for a few obvious edits, and for one-time work that is faster by hand.

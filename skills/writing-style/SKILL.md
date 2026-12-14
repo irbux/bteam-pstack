@@ -4,6 +4,8 @@ description: "Plain technical English for every text that a person reads: short 
 disable-model-invocation: true
 ---
 
+Read the **maxims** skill (`../maxims/SKILL.md`) before you start, unless you read it in this session. Its rules apply to this work and to each subagent that this skill starts. If the file does not exist, say so and continue.
+
 # Writing style
 
 Every agent must use this writing style for all text that a person reads.

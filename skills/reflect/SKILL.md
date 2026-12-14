@@ -4,6 +4,8 @@ description: Mine the active transcript for durable learnings and route each to 
 disable-model-invocation: true
 ---
 
+Read the **maxims** skill (`../maxims/SKILL.md`) before you start, unless you read it in this session. Its rules apply to this work and to each subagent that this skill starts. If the file does not exist, say so and continue.
+
 # Reflect
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
