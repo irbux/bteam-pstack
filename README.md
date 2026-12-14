@@ -15,6 +15,87 @@ Where the text below this block says `backnotprop/pstack`, use `irbux/bteam-psta
 
 The mappings for Claude Code, Codex, and Antigravity come from upstream. Mappings for Kimi Code, Qwen Code, Qoder, and ZCode are planned and not written yet.
 
+## The most useful skills
+
+Start a skill by its name: `/<name>` in Claude Code, `$<name>` in Codex. `maxims` and `writing-style` load with each skill, so you do not start them.
+
+| Skill | When to use it |
+| --- | --- |
+| `poteto-mode` | Each real task: a bug fix, a feature, a refactor. It restates the goal, selects a playbook, applies the principles, and verifies the result. |
+| `in-your-own-words` | Before work that is not trivial. The agent says what it thinks you want, so you catch a wrong reading before it writes code. |
+| `how`, `why` | Before you change code that you do not know. `how` explains how it operates. `why` explains its shape from commits and pull requests. |
+| `architect` | Before code that crosses a function boundary. It sketches the types, the signatures, and the modules first. |
+| `rust-best-practices`, `python-best-practices`, `typescript-best-practices` | When the agent writes or reviews code in that language. |
+| `no-comments` | Before a review. It removes comments and lint suppressions that are not necessary. |
+| `correct` | When agents repeat a mistake. It makes the mistake impossible with architecture, a type, a lint, or a test. |
+| `ketchup`, `recall` | `ketchup` after a long run: what changed and what you must decide. `recall` before you continue old work: where it stopped. |
+
+Run `setup-pstack` one time before the first `poteto-mode` session. `arena`, `swarm`, `interrogate`, and `figure-it-out` start many agents and use many tokens, so use them only for large or disputed work. If you do not know which skill fits a task, ask `poteto-help`.
+
+### In a large repository with many Markdown files
+
+The risk is context. The agent reads too much text, and old documents disagree with the code.
+
+1. Install the skills for your user, so they add no files to the repository: `npx skills add irbux/bteam-pstack -g`.
+2. Start `no-prose` on the agent files first: `AGENTS.md`, `CLAUDE.md`, and the rule folders. It deletes text that repeats the code, changes rules into types, lints, or tests, and makes the root files short. Name a folder to limit the scope. Ask for "audit only". Then it stops before its step 3, which runs 9 or 18 full agent sessions to measure the text that stays.
+3. Start `how` on a subsystem before each change in code that you do not know. A read-only subagent reads the files, so the main session keeps a small context. Start `why` when the reason for the shape of the code is not clear.
+4. Start `poteto-mode` with the task. Name the files or the folder in the task. Do not tell the agent to read all documents.
+5. Start `blast-radius` before you merge a change that other parts depend on. Start `no-comments` before the review.
+6. Start `correct` when agents repeat a mistake. It puts the rule into the code, not into one more Markdown file.
+
+### In a new repository
+
+The risk is a wrong shape at the start, and documents that grow before the product does.
+
+1. Start `in-your-own-words` with the idea, to agree on the goal. Start `reframe` if you do not know the expert terms for the problem.
+2. Start `architect` for the first types, signatures, and modules, before any code.
+3. Put the lint gate of the language skill in the first commit. For Rust: `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`. For Python: `ruff check`, `ruff format --check`, and a type checker. A lint from the first day has no old violations to remove.
+4. Start `poteto-mode` for each feature. For a design question that only a trial can settle, tell it to prototype. It builds throwaway variants, compares them, and gives a recommendation.
+5. Keep one short `AGENTS.md`. Show the structure with folder names and file names. The Maxims tell the agent not to create a document that you did not ask for.
+6. When the product runs, start `create-verification-skill`. It makes a project skill that operates the product as a user does.
+
+## Use with Orca
+
+Orca starts an agent program, such as Claude Code or Codex, in a worktree for each task. The skills operate as they do in that agent program. This section comes from the agent guide of the Orca CLI, version 1.4.309. It is not tested in Orca.
+
+- **Install for your user.** A new worktree has only the files that Git tracks. A project install that is not committed is missing there. Use `npx skills add irbux/bteam-pstack -g -a claude-code codex`.
+- **An agent that you start.** In a terminal agent, type the skill as in that program: `/poteto-mode <task>` in Claude Code, `$poteto-mode <task>` in Codex. A skill name in an Orca chat is not verified.
+- **An agent that another agent starts.** Most skills load only when a person types them, so a prompt cannot start them by name. Begin the prompt with the path of the worker rules. They tell the new agent to read the Maxims:
+
+  ```bash
+  orca worktree create --name <task> --agent claude --prompt "Read ~/.claude/skills/poteto-mode/worker.md before anything else. <task>"
+  ```
+
+- **Parallel work.** `swarm` and `arena` use the subagent tool of the agent program, not Orca worktrees. If you want to see each attempt as an Orca agent, say so in the task: the coordinator must start each one with `orca worktree create --parent-worktree active`.
+- **Old sessions.** `recall` reads only the sessions of the current worktree path. For work in a different worktree, use `orca search "<exact phrase>"`. It operates only when session history is on in the Orca settings.
+
+## When to use TLA+ or Lean
+
+You never have to use them. Use one only when a bug would be very expensive, and tests cannot find it because it depends on the order of events or on all possible inputs.
+
+| | TLA+ | Lean |
+| --- | --- | --- |
+| What it checks | A model of the design, not the code. A model checker tries each possible order of events. | A mathematical proof that a property is true for all inputs. |
+| Problem type | Concurrency and distributed state: retries, crashes, timeouts, 2 workers that act at the same time. | Algorithms and arithmetic: a parser, a serializer, a numeric calculation, cryptography. |
+| Typical question | "Can an order be sent 2 times if the process stops after the send and before the save?" | "Does `decode(encode(x))` give `x` for each `x`?" |
+| Effort | More than a test. | More than a TLA+ model. |
+
+TLA+ is worth the effort when these 3 conditions are all true:
+
+1. The state has many paths: a state machine with retries and cancels, a lock protocol, a job queue with several workers, or a data migration with 2 writers.
+2. The bug is expensive: it loses money or data, or it does an action 2 times that you cannot undo.
+3. A test cannot force the timing: the failure occurs only with one rare order of events.
+
+Lean is worth the effort only when the property is mathematical and one wrong input is not acceptable, for example in a compiler step or in cryptographic code.
+
+Try these tools first. They check the real code. A TLA+ model is a second description of the design, and it can become different from the code.
+
+- Types that make the wrong state impossible: the `architect` skill and the best-practices skills.
+- Property tests: `proptest` for Rust, Hypothesis for Python.
+- Concurrency in Rust: `loom` tries the possible thread orders of real code. `kani` is a model checker for Rust code.
+
+If one area needs formal verification, start [`create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md). It selects the code where a bug costs the most and tests reach the least. [`statechart`](./skills/statechart/SKILL.md) then checks the model and reports the shortest path to a failure.
+
 ## What this fork changes
 
 Added skills:
