@@ -25,7 +25,7 @@ Install pstack as a plugin or as standalone skills:
 | pstack term | Antigravity |
 | --- | --- |
 | A general subagent | `TypeName: "self"`. It inherits the parent's toolset and system prompt. |
-| `poteto-agent` | Antigravity's plugin loader skips `agents/poteto-agent.md` because `model: claude-opus-5-5-xhigh-fast` is not a valid Antigravity model tier (`inherit`, `flash_lite`, `flash`, `pro`). Spawn `invoke_subagent` with `TypeName: "self"`. Start `Prompt` with `"Read <pstack>/skills/poteto-mode/worker.md before anything else."`, then `"Read <pstack>/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work."` |
+| `poteto-agent` | Antigravity's plugin loader skips `agents/poteto-agent.md` because `model: opus` is not a valid Antigravity model tier (`inherit`, `flash_lite`, `flash`, `pro`). Spawn `invoke_subagent` with `TypeName: "self"`. Start `Prompt` with `"Read <pstack>/skills/poteto-mode/worker.md before anything else."`, then `"Read <pstack>/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work."` |
 | `comment-sicko` | On a plugin install, `comment-sicko` loads as a bundled agent (`TypeName: "comment-sicko"`). Otherwise spawn `TypeName: "self"` with `<pstack>/skills/no-comments/references/comment-sicko.md` verbatim, then the scope. |
 | A read-only subagent | `TypeName: "research"`. It runs in a read-only sandbox with no network access. When the task needs MCP tools or network access without file edits, use `TypeName: "self"`, tell it not to edit files, and check `git status` afterward. |
 | A subagent that is not read-only | `TypeName: "self"`. It keeps write tools, shell access, and MCP servers. |
@@ -34,14 +34,14 @@ Install pstack as a plugin or as standalone skills:
 
 ## Models
 
-`invoke_subagent` accepts only four `Model` tiers: `"inherit"`, `"flash_lite"`, `"flash"`, and `"pro"`. Never pass a Cursor slug or an `agy models` slug to `invoke_subagent`.
+`invoke_subagent` accepts only four `Model` tiers: `"inherit"`, `"flash_lite"`, `"flash"`, and `"pro"`. Never pass a pstack role value or an `agy models` slug to `invoke_subagent`.
 
-| Cursor | Antigravity |
+| pstack term | Antigravity |
 | --- | --- |
 | `auto` or `inherit-parent` | `Model: "inherit"`, or omit `Model`. |
-| Frontier code, judgment, and prose (`claude-opus-*`, `claude-fable-*`, `gemini-4-neon-xhigh`) | `Model: "inherit"` when the parent runs a frontier model, or `Model: "pro"`. |
+| Frontier code, judgment, and prose (`opus`, `fable`, `gemini-4-neon`) | `Model: "inherit"` when the parent runs a frontier model, or `Model: "pro"`. |
 | Fast or lightweight sweeps, such as transcript slicing | `Model: "flash"` or `Model: "flash_lite"`. |
-| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md`. Read it at task start if it exists. Map each listed model to an Antigravity tier with the rows above. |
+| The pstack settings file | `~/.agents/pstack-models.md`. Read it at task start if it exists. Map each listed model to an Antigravity tier with the rows above. |
 
 For review panels (`arena` and `interrogate`), `invoke_subagent` picks tiers rather than specific vendor slugs. Panel runs give independent perspectives, but they do not guarantee distinct model vendors or a cross-vendor judge. State that limitation and skip vendor-dependent cross-judging unless distinct models ran. Run `agy models` to list exact account model slugs. In headless CLI runs, pass a slug with `agy -p --model <slug> --effort <level>`. An explicit `/swarm` session supports per-worker `model` pinning through the `swarm` tool. Call `swarm` only when the user invoked `/swarm` or a swarm is active.
 
@@ -49,9 +49,9 @@ For review panels (`arena` and `interrogate`), `invoke_subagent` picks tiers rat
 
 `invoke_subagent` selects a tier (`inherit`, `flash_lite`, `flash`, or `pro`), not an `agy models` slug. Follow `setup-pstack` with these changes:
 
-- Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent` and `auto`. Never write Cursor slugs or `agy models` slugs into the settings file.
+- Detect. The detected values for `invoke_subagent` are the four tiers (`inherit`, `flash_lite`, `flash`, `pro`), plus `inherit-parent` and `auto`. Never write a provider model name or an `agy models` slug into the settings file.
 - Defaults. Leave roles as `inherit-parent` so subagents inherit the session model, or map roles to tiers when the user wants tier overrides. Never claim that `~/.agents/pstack-models.md` pins specific vendors on `invoke_subagent`.
-- Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 3` line, the `# budget` line, and one line per role from step 5. Overwrite the whole file.
+- Write. Write `~/.agents/pstack-models.md` with no frontmatter, then the comment lines, the `# defaults: 4` line, the `# budget` line, and one line per role from step 5. Overwrite the whole file.
 
 ## Paths
 
