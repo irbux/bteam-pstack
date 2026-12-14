@@ -1,19 +1,49 @@
-<!-- fork:start — this top section is specific to the fork irbux/bteam-pstack. Everything after fork:end is the README of backnotprop/pstack, without the rows of the 2 skills that the fork deleted and without its Cursor text. To sync with upstream, follow MIRROR.md. -->
 # bteam-pstack
 
-A fork of [`backnotprop/pstack`](https://github.com/backnotprop/pstack), which mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) by Poteto.
+bteam-pstack is a set of agent skills for Claude Code, Codex, and Antigravity. It is inspired by pstack by Poteto and adapted for our own needs. It started as a fork of [`backnotprop/pstack`](https://github.com/backnotprop/pstack) and does not follow that repository now.
 
-The fork has 2 goals. The skills must not be specific to TypeScript. All work must follow one short set of core rules, the Maxims.
+## Install
 
-## Install the fork
+The skills are plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Antigravity, and other agents:
 
 ```bash
 npx skills add irbux/bteam-pstack
 ```
 
-Where the text below this block says `backnotprop/pstack`, use `irbux/bteam-pstack`.
+The CLI shows every skill in a list you can search. Select the skills you want, then select your agents.
 
-The mappings for Claude Code, Codex, and Antigravity come from upstream. Mappings for Kimi Code, Qwen Code, Qoder, and ZCode are planned and not written yet.
+In Antigravity, you can also install the skills as a plugin. Then you type skills as `/pstack:<name>`:
+
+```bash
+agy plugin install https://github.com/irbux/bteam-pstack
+```
+
+The skills use general terms for tools and subagent fields. The [Claude Code adapter](./docs/harness/claude-code.md), the [Antigravity adapter](./docs/harness/antigravity.md), and the Harness section of [`poteto-mode`](./skills/poteto-mode/SKILL.md) map these terms to the tools, models, and paths of each harness. Mappings for Kimi Code, Qwen Code, Qoder, and ZCode are planned and not written yet.
+
+Install `maxims` and `writing-style` with each skill. Each skill tells the agent to read `maxims` first. Without it, a skill says that the file is missing and continues, and the Maxims do not apply.
+
+These skills do not call other skills of this set, so each one works alone:
+
+`unslop`, `bro`, `how`, `why`, `tdd`, `typescript-best-practices`, `rust-best-practices`, `python-best-practices`, `arena`, `swarm`, `interrogate`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
+
+Some skills call other skills. Install these together:
+
+| Skill | Also install |
+|---|---|
+| `teach` | `how`, `why` |
+| `technical-writing` | `unslop` |
+| `architect` | `arena` |
+| `blast-radius` | `arena`, `how`, `why`, `unslop` |
+| `create-verification-skill` | `maintain-verification-skill` |
+| `create-formal-verification-skill` | `maintain-formal-verification-skill`, `statechart` |
+| `no-prose` | `poteto-mode`, `principle-encode-lessons-in-structure` |
+| `ketchup` | `bro` |
+| `poteto-mode` | all `principle-*` skills and most of the other skills |
+| `poteto-help` | the skills you want help with |
+
+Skills that start subagents point to the Subagents section of `poteto-mode` to pick the effort of each subagent. Without `poteto-mode`, they use the default effort.
+
+Codex ignores the `disable-model-invocation: true` mark in `SKILL.md`, so each skill with that mark has an `agents/openai.yaml` file, written by [`scripts/codex-policy.py`](./scripts/codex-policy.py), that tells Codex to run the skill only when you call it by name.
 
 ## The most useful skills
 
@@ -96,146 +126,18 @@ Try these tools first. They check the real code. A TLA+ model is a second descri
 
 If one area needs formal verification, start [`create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md). It selects the code where a bug costs the most and tests reach the least. [`statechart`](./skills/statechart/SKILL.md) then checks the model and reports the shortest path to a failure.
 
-## What this fork changes
+## How it differs from pstack
 
-Added skills:
+- **Core rules.** The `maxims` skill gives short core rules that each skill reads first. The `writing-style` skill gives plain technical English for each text that a person reads.
+- **Not only TypeScript.** `rust-best-practices` and `python-best-practices` are added. `no-comments`, `comment-sicko`, and `blast-radius` cover all languages.
+- **Changed rules.** The agent asks about an ambiguous requirement, keeps the rigor in proportion to the change, and builds a tool only for repeated work.
+- **No Cursor parts.** The skills use general terms, such as "your subagent tool", and the harness adapters map them. The Cursor automations, plugin manifest, cloud agents, paths, and review-bot detection are gone.
+- **Model names.** A role value is `<model> <effort>`, such as `opus xhigh`, with the model named as its provider names it. `inherit-parent` is the only alias. `setup-pstack` converts old model names.
+- **Removed skills.** `make-bot-ui` and `ketchup-video` are not in this set.
 
-| Skill | What it does | Also install |
-| --- | --- | --- |
-| `maxims` | Core rules for all work. Each skill tells the agent to read it first. | `writing-style` |
-| `writing-style` | Plain technical English for every text that a person reads. | `maxims` |
-| `rust-best-practices` | Rust rules with compiled examples. | `maxims` |
-| `python-best-practices` | Python rules with type-checked examples. | `maxims` |
+## About pstack
 
-Install `maxims` with each skill that you install. Without it, a skill says that the file is missing and continues, and the Maxims do not apply.
-
-Removed skills: `make-bot-ui`, `ketchup-video`.
-
-Removed Cursor parts. The operator does not use Cursor, so no skill gives an instruction that only Cursor can follow:
-
-- `automations/`, the automation pack for Cursor Automations, and `.cursor-plugin/`, the Cursor plugin manifest.
-- Install text that installs from `cursor/plugins`. It installs upstream, not this fork.
-- Cursor-only features: cloud agents, Custom Modes, Projects, the built-in PR tool, `/visualize`, and the Plan Mode note.
-- Cursor paths: `.cursor/skills/`, `.cursor/rules/`, `.mdc` settings files, and the Cursor transcript folder.
-
-Changed upstream files. At a merge conflict in one of these files, take the new upstream meaning and apply the fork change again.
-
-| File | Fork change |
-| --- | --- |
-| Each `skills/*/SKILL.md` | 1 new line between the frontmatter and the title: read `maxims` first. The Maxims then apply to the job of the skill and to its subagents. |
-| `agents/comment-sicko.md`, and its copy in `skills/no-comments/references/` | Names the suppressions and formatter directives of Python and Rust too. Keeps text that the toolchain reads, and an invariant that code can't show. Kills links to our own tickets. |
-| `skills/no-comments/SKILL.md` | The audit step covers all languages. New file `references/suppressions.md`. |
-| `skills/poteto-mode/SKILL.md` | 3 new trigger lines: a Maxim wins over a principle, ask about an ambiguous requirement, use `writing-style`. New wording of the Build the Lever line. |
-| `skills/poteto-mode/worker.md` | 2 new lines: read `maxims`, and send an ambiguous task back with both readings. |
-| `skills/principle-never-block-on-the-human/SKILL.md` | 1 new line: an ambiguous requirement is product direction, so ask. |
-| `skills/principle-build-the-lever/SKILL.md` | The bar is repeated work or a check that a reviewer must rerun, not all work that is not trivial. No tools for the tool. |
-| `skills/figure-it-out/SKILL.md` | Rigor in proportion to the change. Use the checks that the product has before you build a harness. |
-| `skills/unslop/SKILL.md`, `skills/teach/SKILL.md`, `skills/technical-writing/SKILL.md` | Permit one everyday comparison in an explanation. `technical-writing` points to `writing-style`. |
-| `skills/principle-type-system-discipline/SKILL.md` | Points to the 3 language skills. |
-| `skills/typescript-best-practices/` | 2 new rules with examples: errors and suppressions. |
-| `skills/blast-radius/SKILL.md` | Step 3 names timing risks of all languages, not only of web frameworks. |
-| `skills/poteto-help/SKILL.md` | Rows for the 4 new skills, no rows for the 2 removed skills, and the install command of the fork. |
-| `docs/guide/05-build-and-clean.md`, `09-make-it-yours.md`, `10-recipes-and-pitfalls.md` | The language section names 3 skills. The text about the 2 removed skills is gone. |
-| Each file that named a Cursor tool or subagent field | General terms: your subagent tool, a general subagent, a read-only subagent, your question tool, and a local agent in its own worktree. The Harness section of `poteto-mode` and `docs/harness/` map each term to the tool of the harness. |
-| Each file that named a Cursor tool for slop cleanup, app control, or skill authoring | The fallback is now the rule: reread the diff and cut AI slop, drive the app with Playwright, a CDP browser, tmux, or a PTY, and use `skill-creator`. |
-| `skills/poteto-mode/references/review-bot-triage.md` | New name of the triage file for the Cursor review bot. The file now names a general review bot. |
-| Each file that names a default model, and `skills/setup-pstack/SKILL.md` | A role value is `<model> <effort>`. The model is named as its provider names it: the Claude Code alias for Anthropic, the id that Codex lists for OpenAI, and the Google id for Google. No name has `-fast`. `setup-pstack` writes `# defaults: 4` and converts old one-word names with a table. |
-| `skills/poteto-mode/scripts/watch-pr/` | The detection of the Cursor review bot is gone, with its 2 fields in each review thread. The watcher no longer counts the review passes of a bot. |
-| Each file that named the `auto` alias | `inherit-parent` is the only alias. `setup-pstack` converts an old `auto` value to `inherit-parent`. |
-| `skills/poteto-mode/scripts/package.json`, `bun.lock`, `skills/statechart/scripts/package.json` | The private packages are `pstack-poteto-mode-tools` and `pstack-statechart`. The old names had a Cursor scope. |
-| `README.md` | This block. 3 rows of the removed skills are gone from the tables below. The Cursor text is gone from the text below. |
-| `MIRROR.md`, `SYNC-LOG.md`, `.gitattributes` | The sync method and the log of the fork. |
-<!-- fork:end -->
-
-<!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
-<h1 align="center">pstack — standalone mirror</h1>
-
-<p align="center">
-  <a href="https://github.com/cursor/plugins/tree/main/pstack">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/header-dark.svg">
-      <img src="mirror-assets/header-light.svg" width="100%" alt="cursor/plugins/pstack is kept in sync with this mirror, backnotprop/pstack. npx skills add backnotprop/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <b>Mirror</b> of cursor/plugins/pstack by Poteto — kept in sync for standalone use. Sponsored by Plannotator.
-</p>
-
-<p align="center">
-  <a href="https://github.com/backnotprop/plannotator"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/sponsor-plannotator-dark.svg">
-    <img src="mirror-assets/sponsor-plannotator-light.svg" width="48%" alt="Sponsored by Plannotator">
-  </picture></a>
-  <a href="https://plannotator.ai/inbox/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/sponsor-inbox-dark.svg">
-    <img src="mirror-assets/sponsor-inbox-light.svg" width="48%" alt="Try Plannotator Inbox today">
-  </picture></a>
-</p>
-
-<p align="center">
-  Poteto's Bro Skill was created by me, <a href="https://github.com/backnotprop/bro">backnotprop/bro</a>
-</p>
-
-## Install
-
-pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, OpenCode, Antigravity, and other agents:
-
-```bash
-npx skills add backnotprop/pstack
-```
-
-The CLI shows every skill in a list you can search. Select the skills you want, then select your agents.
-
-In Antigravity, you can also install pstack as a plugin. Then you type skills as `/pstack:<name>`:
-
-```bash
-agy plugin install https://github.com/backnotprop/pstack
-```
-
-The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's general terms to Antigravity's tools, models and paths.
-
-## Skills
-
-The upstream README is [further down this page](#pstack).
-
-These skills don't call other pstack skills, so each one works alone:
-
-`unslop`, `bro`, `how`, `why`, `tdd`, `typescript-best-practices`, `arena`, `swarm`, `interrogate`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
-
-Some skills call other skills. Install these together:
-
-| Skill | Also install |
-|---|---|
-| `teach` | `how`, `why` |
-| `technical-writing` | `unslop` |
-| `architect` | `arena` |
-| `blast-radius` | `arena`, `how`, `why`, `unslop` |
-| `create-verification-skill` | `maintain-verification-skill` |
-| `create-formal-verification-skill` | `maintain-formal-verification-skill`, `statechart` |
-| `no-prose` | `poteto-mode`, `principle-encode-lessons-in-structure` |
-| `ketchup` | `bro` |
-| `poteto-mode` | all `principle-*` skills and most of the other skills |
-| `poteto-help` | the skills you want help with |
-
-Skills that spawn subagents point to the Subagents section of `poteto-mode` to pick each subagent's effort. Without `poteto-mode`, they use the default effort.
-
-## What this mirror changes
-
-Many skills have been rewritten to work in any harness.
-
-Codex ignores the `disable-model-invocation: true` mark that keeps most pstack skills from running unless you call them. So each marked skill also gets an `agents/openai.yaml` that tells Codex the same thing. The skill stays out of Codex's startup prompt, and `$skill` still runs it. ([#26](https://github.com/backnotprop/pstack/issues/26))
-
-The mirror also carries two community fixes that aren't upstream yet:
-
-- `no-comments` keeps a comment about an outside rule (a dependency, platform, or protocol) when it can't check the rule, and marks it for review instead of deleting it. A rejected review no longer stops the whole run. ([#14](https://github.com/backnotprop/pstack/issues/14))
-- `watch-pr` no longer adds a pull request from a fork to a watched stack, so a fork's review comments stay out of the agent's context, and it strips control characters from review paths, authors and comment text before printing them. Patch from [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194). ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
-<!-- mirror:end -->
-
----
-
-# pstack
+This text is from the pstack README by Poteto.
 
 [See Pstack Blog](https://x.com/poteto/article/2094457600259842065?lang=en)
 
@@ -251,7 +153,7 @@ every frontier model has its strengths and weaknesses. use any model with pstack
 
 fork it. improve it. make it yours. PRs are welcome! 
 
-## get started
+### get started
 
 two steps:
 
@@ -262,11 +164,11 @@ new here? the [pstack guide](./docs/guide/README.md) walks you through a first r
 
 that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
 
-## usage
+### usage
 
 use [`/poteto-mode`](./skills/poteto-mode/SKILL.md) at the start of a task. it reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.
 
-### just use [`/poteto-mode`](./skills/poteto-mode/SKILL.md)
+#### just use [`/poteto-mode`](./skills/poteto-mode/SKILL.md)
 
 this skill is the main shortcut. i use it whenever i need the agent to do rigorous engineering work. it comes with twenty-two playbooks:
 
@@ -322,7 +224,7 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 
 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) works extremely well with a `/loop` command. you can make the agent work for many hours without sacrificing rigor.
 
-## skills
+### skills
 
 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
 
@@ -378,7 +280,7 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 
 
 
-### examples
+#### examples
 
 mostly i type [`/poteto-mode`](./skills/poteto-mode/SKILL.md) at the start of a task and let it route to a playbook. the other skills fire as the steps need them. a few i reach for directly.
 
@@ -426,7 +328,7 @@ help:              /poteto-help which skill should i use to review this branch?
 
 </details>
 
-## the `poteto-agent` and Comment Sicko subagents
+### the `poteto-agent` and Comment Sicko subagents
 
 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
@@ -436,7 +338,7 @@ pstack also ships [`subagent_type: "poteto-agent"`](./agents/poteto-agent.md) as
 
 pstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only comment reviewer available as `subagent_type: "comment-sicko"`. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
 
-## principles
+### principles
 
 twenty-four short skills, one principle each. `poteto-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
 
@@ -472,11 +374,11 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline 
 
 </details>
 
-## why are there no planning skills?
+### why are there no planning skills?
 
 personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. 
 
-## make it yours
+### make it yours
 
 `poteto-mode` is my style. you may not want exactly that.
 
@@ -486,6 +388,9 @@ models are configurable too. type [`/setup-pstack`](./skills/setup-pstack/SKILL.
 
 when a default changes, a rule written before the change still pins the old default until you run `/setup-pstack` again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.
 
-## license
+## Credits
 
-MIT
+- pstack is by [Poteto](https://x.com/poteto).
+- This repository started as a fork of [`backnotprop/pstack`](https://github.com/backnotprop/pstack).
+- The `bro` skill comes from [`backnotprop/bro`](https://github.com/backnotprop/bro).
+- The license is MIT. See [LICENSE](./LICENSE).
