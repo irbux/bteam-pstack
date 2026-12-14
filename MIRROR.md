@@ -42,7 +42,7 @@ The second command lets `.gitattributes` keep the fork version of `MIRROR.md` an
    | --- | --- | --- |
    | Fork files | `MIRROR.md`, `SYNC-LOG.md`, the `fork` block of `README.md`, and the skills that the fork added | Keep the fork version. |
    | Deleted in the fork | `skills/make-bot-ui/`, `skills/ketchup-video/`, `automations/`, `.cursor-plugin/` | Delete again with `git rm`. Remove each new reference that upstream added. |
-| Cursor text removed in the fork | Each file that named a Cursor tool, field, path, model name, or feature. The list "What this fork changes" in `README.md` names the classes. | Take the new upstream meaning, then remove the Cursor part again. |
+   | Cursor text removed in the fork | Each file that named a Cursor tool, field, path, model name, or feature. The list "What this fork changes" in `README.md` names the classes. | Take the new upstream meaning, then remove the Cursor part again. |
    | Upstream files with fork edits | The files in the list "What this fork changes" in `README.md` | Take the new upstream meaning. Then apply the fork edit again. |
    | The Maxims line | The line above the title of each `skills/*/SKILL.md` | Take the upstream text. Then add the line again between the frontmatter and the title. |
    | Generated files | `skills/*/agents/openai.yaml`, `skills/no-comments/references/comment-sicko.md` | Do not merge by hand. Step 4 writes them again. |
