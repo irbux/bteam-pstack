@@ -8,14 +8,14 @@ Codex leaves the skill out of the startup prompt but still runs it by name.
 It removes the files it wrote for skills that lost the mark or were deleted.
 A file it did not write is left alone.
 
-Run from the repo root after each sync: python3 mirror-assets/codex-policy.py
+Run from the repo root after you add, remove, or change a skill: python3 scripts/codex-policy.py
 With --check, it changes nothing and exits 1 if a file is missing or stale.
 """
 
 import pathlib
 import sys
 
-MARK = "# Written by mirror-assets/codex-policy.py from disable-model-invocation in SKILL.md. Do not edit.\n"
+MARK = "# Written by scripts/codex-policy.py from disable-model-invocation in SKILL.md. Do not edit.\n"
 BODY = MARK + "policy:\n  allow_implicit_invocation: false\n"
 
 
